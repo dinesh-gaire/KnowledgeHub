@@ -1,0 +1,28 @@
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app import models  # noqa: F401  (registers the database tables)
+from app.api import chat, documents, system
+from app.core.config import settings
+from app.core.exceptions import register_exception_handlers
+from app.core.logging import setup_logging
+from app.database.connection import Base, engine
+
+setup_logging(settings.log_level)
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(engine)  # creates any missing tables
+    logger.info("%s started", settings.app_name)
+    yield
+
+
+app = FastAPI(title=settings.app_name, lifespan=lifespan)
+register_exception_handlers(app)
+app.include_router(system.router)
+app.include_router(documents.router)
+app.include_router(chat.router)
