@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
 from app.database.connection import Base, engine
+from app.services.ingestion_service import fail_interrupted_documents
 
 setup_logging(settings.log_level)
 logger = logging.getLogger(__name__)
@@ -17,6 +18,7 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(engine)  # creates any missing tables
+    fail_interrupted_documents(engine)
     logger.info("%s started", settings.app_name)
     yield
 
