@@ -44,6 +44,11 @@ def delete_chunks(document_id: uuid.UUID) -> None:
         store.delete(ids=ids)
 
 
-def search(query: str, k: int = 4) -> list[tuple[Document, float]]:
+def search(
+    query: str, k: int, document_ids: list[uuid.UUID] | None = None
+) -> list[tuple[Document, float]]:
     """Return the k closest chunks with their cosine distance (lower is closer)."""
-    return get_vector_store().similarity_search_with_score(query, k=k)
+    where = None
+    if document_ids:
+        where = {"document_id": {"$in": [str(item) for item in document_ids]}}
+    return get_vector_store().similarity_search_with_score(query, k=k, filter=where)
