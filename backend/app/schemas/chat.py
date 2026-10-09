@@ -20,7 +20,7 @@ class Source(BaseModel):
     filename: str
     page_number: int
     chunk_id: str
-    relevance_score: float
+    relevance_score: float | None  # None when the whole document was read
     content: str
 
 
