@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-3.8-flash"
     retrieval_k: int = 5  # chunks sent to the model
     history_limit: int = 6  # recent messages used to understand follow-ups
+    max_context_chars: int = 30000  # document text sent for one research task
+    agent_max_tool_calls: int = 5
 
     max_upload_mb: int = 10
     chunk_size: int = 1000
