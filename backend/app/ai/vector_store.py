@@ -52,3 +52,16 @@ def search(
     if document_ids:
         where = {"document_id": {"$in": [str(item) for item in document_ids]}}
     return get_vector_store().similarity_search_with_score(query, k=k, filter=where)
+
+
+
+def get_chunks(document_id: uuid.UUID) -> list[Document]:
+    """Return all chunks of one document in reading order."""
+    data = get_vector_store().get(where={"document_id": str(document_id)})
+    chunks = [
+        Document(id=chunk_id, page_content=text, metadata=metadata)
+        for chunk_id, text, metadata in zip(
+            data["ids"], data["documents"], data["metadatas"], strict=True
+        )
+    ]
+    return sorted(chunks, key=lambda chunk: chunk.metadata["chunk_index"])

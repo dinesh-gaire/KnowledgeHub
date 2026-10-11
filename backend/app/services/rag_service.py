@@ -30,8 +30,10 @@ def rewrite_question(question: str, history: list[Message]) -> str:
     )
 
 
-def retrieve(query: str, document_ids: list[uuid.UUID] | None = None) -> list[dict]:
-    results = search(query, k=settings.retrieval_k, document_ids=document_ids)
+def retrieve(
+    query: str, document_ids: list[uuid.UUID] | None = None, k: int | None = None
+) -> list[dict]:
+    results = search(query, k=k or settings.retrieval_k, document_ids=document_ids)
     return [
         {
             "number": number,
