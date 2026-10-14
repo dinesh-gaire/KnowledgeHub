@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import models  # noqa: F401  (registers the database tables)
-from app.api import chat, documents, system, research, agent
+from app.api import chat, documents, system, research, agent, dashboard
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
@@ -30,3 +30,4 @@ app.include_router(documents.router)
 app.include_router(chat.router)
 app.include_router(research.router)
 app.include_router(agent.router)
+app.include_router(dashboard.router)
