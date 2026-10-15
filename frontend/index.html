@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - KnowledgeHub AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Dashboard</h1>
+    <div id="notice" class="notice" role="status"></div>
+    <div id="metrics" class="grid"></div>
+    <div class="grid">
+      <section class="card">
+        <h2>Recent documents</h2>
+        <ul id="documents" class="list"></ul>
+      </section>
+      <section class="card">
+        <h2>Recent activity</h2>
+        <ul id="activity" class="list"></ul>
+      </section>
+      <section class="card">
+        <h2>Recent conversations</h2>
+        <ul id="conversations" class="list"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
