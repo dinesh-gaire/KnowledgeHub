@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat - KnowledgeHub AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Chat</h1>
+    <div id="notice" class="notice" role="status"></div>
+    <div class="chat">
+      <aside class="card">
+        <button id="new-chat">New chat</button>
+        <ul id="conversations" class="list"></ul>
+      </aside>
+      <section>
+        <div id="messages" aria-live="polite"></div>
+        <form id="ask" class="card">
+          <textarea id="question" rows="3" maxlength="2000" required
+            placeholder="Ask about your documents"></textarea>
+          <details class="checks">
+            <summary>Search only selected documents</summary>
+            <div id="filter"></div>
+          </details>
+          <div class="row">
+            <button id="send">Send</button>
+            <button id="delete-chat" type="button" class="danger" hidden>Delete chat</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
