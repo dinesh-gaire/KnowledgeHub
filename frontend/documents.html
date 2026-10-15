@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documents - KnowledgeHub AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Documents</h1>
+    <div id="notice" class="notice" role="status"></div>
+    <form id="upload" class="card">
+      <h2>Upload a PDF</h2>
+      <input id="file" type="file" accept="application/pdf,.pdf" required>
+      <button id="upload-button">Upload</button>
+    </form>
+    <section class="card table-wrap">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Status</th><th>Pages</th><th>Size</th><th>Uploaded</th><th></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/documents.js"></script>
+</body>
+</html>
