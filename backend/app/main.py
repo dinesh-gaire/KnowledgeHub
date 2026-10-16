@@ -1,10 +1,12 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from app import models  # noqa: F401  (registers the database tables)
-from app.api import chat, documents, system, research, agent, dashboard
+from app.api import agent, chat, dashboard, documents, research, system
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
@@ -31,3 +33,7 @@ app.include_router(chat.router)
 app.include_router(research.router)
 app.include_router(agent.router)
 app.include_router(dashboard.router)
+
+# Mounted last, so it never hides an API route
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
