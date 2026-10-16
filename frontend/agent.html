@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent - KnowledgeHub AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Agent</h1>
+    <div id="notice" class="notice" role="status"></div>
+    <form id="agent-form" class="card">
+      <textarea id="request" rows="3" maxlength="1000" required
+        placeholder="Find documents about security, compare them and summarize common practices"></textarea>
+      <div class="row"><button id="run">Run agent</button></div>
+    </form>
+    <div id="result"></div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/agent.js"></script>
+</body>
+</html>
