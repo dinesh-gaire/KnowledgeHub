@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research - KnowledgeHub AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Research</h1>
+    <div id="notice" class="notice" role="status"></div>
+    <form id="task-form" class="card">
+      <label for="task">Task</label>
+      <select id="task">
+        <option value="compare">Compare documents</option>
+        <option value="extract">Extract information</option>
+        <option value="report">Research report</option>
+      </select>
+      <h3>Documents</h3>
+      <div id="picker" class="checks"></div>
+      <h3 id="prompt-label">Comparison topic</h3>
+      <input id="prompt" type="text" maxlength="1000" required>
+      <div class="row"><button id="run">Run</button></div>
+    </form>
+    <div id="result"></div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/research.js"></script>
+</body>
+</html>
