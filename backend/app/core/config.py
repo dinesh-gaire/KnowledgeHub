@@ -27,7 +27,8 @@ class Settings(BaseSettings):
     chunk_overlap: int = 150
     chroma_dir: str = "data/chroma"
     upload_dir: str = "data/uploads"
-
+    
+    rate_limit_per_minute: int = 30  # 0 turns the limit off
     s3_bucket: str = ""  # empty means local file storage
     aws_region: str = "ap-south-1"
 

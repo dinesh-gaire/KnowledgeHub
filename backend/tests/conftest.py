@@ -27,6 +27,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "upload_dir", str(tmp_path / "uploads"))
     monkeypatch.setattr(settings, "chroma_dir", str(tmp_path / "chroma"))
     monkeypatch.setattr(settings, "s3_bucket", "")
+    monkeypatch.setattr(settings, "rate_limit_per_minute", 0)
     monkeypatch.setattr(vector_store, "GeminiEmbeddings", FakeEmbeddings)
     vector_store.get_vector_store.cache_clear()
 
