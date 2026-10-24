@@ -1,14 +1,36 @@
 services:
   db:
     image: postgres:16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: knowledgehub
-      POSTGRES_PASSWORD: knowledgehub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knowledgehub}
       POSTGRES_DB: knowledgehub
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledgehub"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://knowledgehub:${POSTGRES_PASSWORD:-knowledgehub}@db:5432/knowledgehub
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - appdata:/app/data  # vectors and uploaded files
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:
+  appdata:
