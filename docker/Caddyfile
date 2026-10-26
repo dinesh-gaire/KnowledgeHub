@@ -1,0 +1,9 @@
+{$DOMAIN} {
+    basic_auth {
+        {$DEMO_USER} {$DEMO_PASSWORD_HASH}
+    }
+    request_body {
+        max_size 12MB
+    }
+    reverse_proxy app:8000
+}
